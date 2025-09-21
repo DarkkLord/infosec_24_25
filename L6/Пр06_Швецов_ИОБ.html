@@ -1,0 +1,200 @@
+<h1 id="информация">Информация</h1>
+<h2 id="докладчик">Докладчик</h2>
+<div class="columns" data-align="center">
+<div class="column" style="width:70%;">
+<ul>
+<li>Швецов Михаил Романович</li>
+<li>студент группы НКАбд-01-23</li>
+<li>Российский университет дружбы народов</li>
+<li><a href="https://vk.com/barguzinn"
+class="uri">https://vk.com/barguzinn</a></li>
+</ul>
+</div><div class="column" style="width:30%;">
+<p><img src="./image/image110.png" /></p>
+</div>
+</div>
+<h2 id="цель">Цель</h2>
+<p>Развить навыки администрирования ОС Linux. Получить первое
+практическое знакомство с технологией SELinux1. Проверить работу SELinx
+на практике совместно с веб-сервером Apache.</p>
+<h1 id="выполнение-лабораторной-работы">Выполнение лабораторной
+работы</h1>
+<h2 id="выполнение-лабораторной-работы-1">Выполнение лабораторной
+работы</h2>
+<p>SELinux работает в режиме enforcing политики targeted с помощью
+команд getenforce и sestatus</p>
+<figure id="fig:001">
+<img src="image/image1.PNG" style="width:70.0%"
+alt="проверка режима работы SELinux" />
+<figcaption aria-hidden="true">проверка режима работы
+SELinux</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-2">Выполнение лабораторной
+работы</h2>
+<p>Запускаю сервер apache, далее обращаюсь с помощью браузера к
+веб-серверу, запущенному на компьютере, он работает, что видно из вывода
+команды <code>service httpd status</code></p>
+<figure id="fig:002">
+<img src="image/image2.PNG" style="width:70.0%"
+alt="Проверка работы Apache" />
+<figcaption aria-hidden="true">Проверка работы Apache</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-3">Выполнение лабораторной
+работы</h2>
+<p>С помощью команды <code>ps auxZ | grep httpd</code> нашла веб-сервер
+Apache в списке процессов. Его контекст безопасности - httpd_t</p>
+<figure id="fig:003">
+<img src="image/image3.PNG" style="width:70.0%"
+alt="Контекст безопасности Apache" />
+<figcaption aria-hidden="true">Контекст безопасности Apache</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-4">Выполнение лабораторной
+работы</h2>
+<p>Просмотрел текущее состояние переключателей SELinux для Apache с
+помощью команды <code>sestatus -bigrep httpd</code></p>
+<figure id="fig:004">
+<img src="image/image4.PNG" style="width:70.0%"
+alt="Состояние переключателей SELinux" />
+<figcaption aria-hidden="true">Состояние переключателей
+SELinux</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-5">Выполнение лабораторной
+работы</h2>
+<p>Просмотрел статистику по политике с помощью команды
+<code>seinfo</code>. Множество пользователей - 8, ролей - 39, типов -
+5135.</p>
+<figure id="fig:005">
+<img src="image/image5.PNG" style="width:70.0%"
+alt="Cтатистика по политике" />
+<figcaption aria-hidden="true">Cтатистика по политике</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-6">Выполнение лабораторной
+работы</h2>
+<p>Типы поддиректорий, находящихся в директории <code>/var/www</code>, с
+помощью команды <code>ls -lZ /var/www</code> следующие: владелец - root,
+права на изменения только у владельца. Файлов в директории нет</p>
+<figure id="fig:006">
+<img src="image/image6.PNG" style="width:70.0%"
+alt="Типы поддиректорий" />
+<figcaption aria-hidden="true">Типы поддиректорий</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-7">Выполнение лабораторной
+работы</h2>
+<p>Создать файл может только суперпользователь, поэтому от его имени
+создаем файл touch.html cо следующим содержанием:</p>
+<figure id="fig:008">
+<img src="image/image8.1.PNG" style="width:70.0%"
+alt="Создание файла" />
+<figcaption aria-hidden="true">Создание файла</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-8">Выполнение лабораторной
+работы</h2>
+<p>Проверяю контекст созданного файла. По умолчанию это
+httpd_sys_content_t</p>
+<figure id="fig:009">
+<img src="image/image9.PNG" style="width:70.0%" alt="Контекст файла" />
+<figcaption aria-hidden="true">Контекст файла</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-9">Выполнение лабораторной
+работы</h2>
+<p>Обращаюсь к файлу через веб-сервер, введя в браузере адрес
+http://127.0.0.1/test.html. Файл был успешно отображён</p>
+<figure id="fig:010">
+<img src="image/image10.PNG" style="width:70.0%"
+alt="Отображение файла" />
+<figcaption aria-hidden="true">Отображение файла</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-10">Выполнение лабораторной
+работы</h2>
+<p>Изменяю контекст файла <code>/var/www/html/test.html</code> с
+<code>httpd_sys_content_t</code> на любой другой, к которому процесс
+httpd не должен иметь доступа, например, <code>на samba_share_t</code>:
+<code>chcon -t samba_share_t /var/www/html/test.html</code>
+<code>ls -Z /var/www/html/test.html</code> Контекст действительно
+поменялся</p>
+<figure id="fig:012">
+<img src="image/image12.PNG" style="width:70.0%"
+alt="Изменение контекста" />
+<figcaption aria-hidden="true">Изменение контекста</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-11">Выполнение лабораторной
+работы</h2>
+<p>При попытке отображения файла в браузере получаем сообщение об ошибке
+файл не был отображён, хотя права доступа позволяют читать этот файл
+любому пользователю, потому что установлен контекст, к которому процесс
+httpd не должен иметь доступа.</p>
+<figure id="fig:013">
+<img src="image/image13.PNG" style="width:70.0%"
+alt="Отображение файла" />
+<figcaption aria-hidden="true">Отображение файла</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-12">Выполнение лабораторной
+работы</h2>
+<p>Чтобы запустить веб-сервер Apache на прослушивание ТСР-порта 81
+открываю файл /etc/httpd/httpd.conf для изменения. Нахожу строчку Listen
+80 и заменяю её на Listen 81.</p>
+<figure id="fig:016">
+<img src="image/image16.PNG" style="width:70.0%"
+alt="Изменение порта" />
+<figcaption aria-hidden="true">Изменение порта</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-13">Выполнение лабораторной
+работы</h2>
+<p>Выполняю перезапуск веб-сервера Apache. Произошёл сбой</p>
+<figure id="fig:017">
+<img src="image/image17.PNG" style="width:70.0%"
+alt="Попытка прослушивания другого порта" />
+<figcaption aria-hidden="true">Попытка прослушивания другого
+порта</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-14">Выполнение лабораторной
+работы</h2>
+<p>Просмотрите файлы <code>/var/log/http/error_log</code>,
+<code>/var/log/http/access_log</code> и
+<code>/var/log/audit/audit.log</code> и выясните, в каких файлах
+появились записи. Запись появилась в файлу error_log</p>
+<figure id="fig:019">
+<img src="image/image19.PNG" style="width:70.0%"
+alt="Проверка лог-файлов" />
+<figcaption aria-hidden="true">Проверка лог-файлов</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-15">Выполнение лабораторной
+работы</h2>
+<p>Выполняю команду
+<code>semanage port -a -t http_port_t -р tcp 81</code> После этого
+проверяю список портов командой
+<code>semanage port -l | grep http_port_t</code> Порт 81 появился в
+списке</p>
+<figure id="fig:020">
+<img src="image/image20.PNG" style="width:70.0%"
+alt="Проверка портов" />
+<figcaption aria-hidden="true">Проверка портов</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-16">Выполнение лабораторной
+работы</h2>
+<p>Перезапускаю сервер Apache</p>
+<p><img src="image/image21.1.PNG" id="fig:021" style="width:70.0%"
+alt="Перезапуск сервера" /> <img src="image/image21.2.PNG" id="fig:021"
+style="width:70.0%" alt="Перезапуск сервера" /></p>
+<h2 id="выполнение-лабораторной-работы-17">Выполнение лабораторной
+работы</h2>
+<p>Теперь он работает, ведь мы внесли порт 81 в список портов
+<code>htttpd_port_t</code></p>
+<figure id="fig:022">
+<img src="image/image22.PNG" style="width:70.0%"
+alt="Проверка сервера" />
+<figcaption aria-hidden="true">Проверка сервера</figcaption>
+</figure>
+<h2 id="выполнение-лабораторной-работы-18">Выполнение лабораторной
+работы</h2>
+<p>Далее удаляю файл test.html, проверяю, что он удален</p>
+<figure id="fig:024">
+<img src="image/image24.PNG" style="width:70.0%" alt="Удаление файла" />
+<figcaption aria-hidden="true">Удаление файла</figcaption>
+</figure>
+<h2 id="вывод">Вывод</h2>
+<p>В ходе выполнения данной лабораторной работы были развиты навыки
+администрирования ОС Linux, получено первое практическое знакомство с
+технологией SELinux и проверена работа SELinux на практике совместно с
+веб-сервером Apache.</p>
+<p>:::</p>
